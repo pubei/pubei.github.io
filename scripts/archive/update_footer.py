@@ -119,7 +119,7 @@ old_footer_section = '''          <div class="footer-contact">
                 </span>
                 <div>
                   <span class="contact-label">邮箱</span>
-                  <span class="contact-value">contact@pboo.top</span>
+                  <span class="contact-value">contact@zhangw.eu.cc</span>
                 </div>
               </div>
             </div>
@@ -192,7 +192,7 @@ new_footer_section = '''          <div class="footer-contact-section">
                   </span>
                   <div>
                     <span class="contact-label">邮箱</span>
-                    <span class="contact-value">contact@pboo.top</span>
+                    <span class="contact-value">contact@zhangw.eu.cc</span>
                   </div>
                 </div>
               </div>

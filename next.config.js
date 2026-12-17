@@ -2,7 +2,7 @@
 const nextConfig = {
   images: {
     remotePatterns: [
-      { protocol: 'https', hostname: 'pboo.top' },
+      { protocol: 'https', hostname: 'zhangw.eu.cc' },
       { protocol: 'https', hostname: 'images.unsplash.com' },
     ],
   },

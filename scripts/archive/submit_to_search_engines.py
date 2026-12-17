@@ -20,8 +20,8 @@ import time
 from datetime import datetime
 
 # 网站配置
-SITE_URL = "https://pboo.top"
-SITEMAP_URL = "https://pboo.top/sitemap.xml"
+SITE_URL = "https://zhangw.eu.cc"
+SITEMAP_URL = "https://zhangw.eu.cc/sitemap.xml"
 
 
 def generate_robots():
@@ -124,36 +124,36 @@ def print_submission_guide():
 
 1. 📌 Google Search Console (最推荐)
    访问: https://search.google.com/search-console/
-   添加站点: https://pboo.top
+   添加站点: https://zhangw.eu.cc
    验证方式: HTML文件验证或DNS验证
-   提交sitemap: https://pboo.top/sitemap.xml
+   提交sitemap: https://zhangw.eu.cc/sitemap.xml
 
 2. 📌 Bing Webmaster Tools
    访问: https://www.bing.com/webmasters/
-   添加站点: https://pboo.top
+   添加站点: https://zhangw.eu.cc
    验证方式: HTML文件验证或DNS验证
-   提交sitemap: https://pboo.top/sitemap.xml
+   提交sitemap: https://zhangw.eu.cc/sitemap.xml
 
 3. 📌 百度搜索资源平台 (国内用户必做)
    访问: https://ziyuan.baidu.com/
-   添加站点: https://pboo.top
+   添加站点: https://zhangw.eu.cc
    验证方式: HTML文件验证或DNS验证
-   提交sitemap: https://pboo.top/sitemap.xml
+   提交sitemap: https://zhangw.eu.cc/sitemap.xml
    提交链接: 使用"链接提交"工具批量提交页面
 
 4. 📌 360搜索站长平台
    访问: http://zhanzhang.so.com/
-   添加站点: https://pboo.top
+   添加站点: https://zhangw.eu.cc
    验证方式: HTML文件验证
 
 5. 📌 搜狗搜索站长平台
    访问: http://zhanzhang.sogou.com/
-   添加站点: https://pboo.top
+   添加站点: https://zhangw.eu.cc
    验证方式: HTML文件验证
 
 6. 📌 Yandex Webmaster (俄语地区)
    访问: https://webmaster.yandex.ru/
-   添加站点: https://pboo.top
+   添加站点: https://zhangw.eu.cc
    验证方式: HTML文件验证
 
 """)

@@ -173,7 +173,7 @@ export async function deleteProject(id: string): Promise<boolean> {
 // 联系信息
 const defaultContact: ContactInfo = {
   phone: '134-1227-7880',
-  email: 'contact@pboo.top',
+  email: 'contact@zhangw.eu.cc',
   address: '广西壮族自治区钦州市浦北县',
   wechat: 'pubei-design',
   hours: '周一至周日 8:00 - 20:00',

@@ -25,7 +25,7 @@ export default function ContactAdminPage() {
       <h1 style={{ fontSize: 24, fontWeight: 700, marginBottom: 24 }}>联系资料</h1>
       <form onSubmit={handleSubmit} style={{ maxWidth: 560, display: 'flex', flexDirection: 'column', gap: 16 }}>
         <F label="公司电话" value={form.phone} onChange={(v) => setForm({ ...form, phone: v })} placeholder="134-1227-7880" />
-        <F label="邮箱" value={form.email} onChange={(v) => setForm({ ...form, email: v })} placeholder="contact@pboo.top" />
+        <F label="邮箱" value={form.email} onChange={(v) => setForm({ ...form, email: v })} placeholder="contact@zhangw.eu.cc" />
         <F label="公司地址" value={form.address} onChange={(v) => setForm({ ...form, address: v })} />
         <F label="微信号" value={form.wechat} onChange={(v) => setForm({ ...form, wechat: v })} />
         <F label="营业时间" value={form.hours} onChange={(v) => setForm({ ...form, hours: v })} placeholder="周一至周日 09:00 - 18:00" />

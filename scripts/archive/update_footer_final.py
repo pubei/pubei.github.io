@@ -6,7 +6,7 @@ new_footer_section = '''          <div class="footer-contact">
               <li><span class="footer-link-icon">📞</span> 电话：134-1227-7880</li>
               <li><span class="footer-link-icon">📱</span> 手机：13412277880</li>
               <li><span class="footer-link-icon">📍</span> 地址：浦北县小江街道XX路XX号</li>
-              <li><span class="footer-link-icon">📧</span> 邮箱：contact@pboo.top</li>
+              <li><span class="footer-link-icon">📧</span> 邮箱：contact@zhangw.eu.cc</li>
             </ul>
           </div>
           
@@ -27,7 +27,7 @@ old_footer_section1 = '''          <div class="footer-contact-section">
                 <div class="contact-item"><span class="contact-icon">📞</span><div><span class="contact-label">电话</span><span class="contact-value">134-1227-7880</span></div></div>
                 <div class="contact-item"><span class="contact-icon">📱</span><div><span class="contact-label">手机</span><span class="contact-value">13412277880</span></div></div>
                 <div class="contact-item"><span class="contact-icon">📍</span><div><span class="contact-label">地址</span><span class="contact-value">浦北县小江街道XX路XX号</span></div></div>
-                <div class="contact-item"><span class="contact-icon">📧</span><div><span class="contact-label">邮箱</span><span class="contact-value">contact@pboo.top</span></div></div>
+                <div class="contact-item"><span class="contact-icon">📧</span><div><span class="contact-label">邮箱</span><span class="contact-value">contact@zhangw.eu.cc</span></div></div>
               </div>
             </div>
             
@@ -49,7 +49,7 @@ old_footer_section2 = '''        <div class="footer-contact-section">
               <div class="contact-item"><span class="contact-icon">📞</span><div><span class="contact-label">电话</span><span class="contact-value">134-1227-7880</span></div></div>
               <div class="contact-item"><span class="contact-icon">📱</span><div><span class="contact-label">手机</span><span class="contact-value">13412277880</span></div></div>
               <div class="contact-item"><span class="contact-icon">📍</span><div><span class="contact-label">地址</span><span class="contact-value">浦北县小江街道XX路XX号</span></div></div>
-              <div class="contact-item"><span class="contact-icon">📧</span><div><span class="contact-label">邮箱</span><span class="contact-value">contact@pboo.top</span></div></div>
+              <div class="contact-item"><span class="contact-icon">📧</span><div><span class="contact-label">邮箱</span><span class="contact-value">contact@zhangw.eu.cc</span></div></div>
             </div>
           </div>
           

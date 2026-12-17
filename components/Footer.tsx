@@ -34,7 +34,7 @@ export default async function Footer() {
         </div>
       </div>
       <div style={{ maxWidth: 1100, margin: '24px auto 0', paddingTop: 20, borderTop: '1px solid var(--c-border)', textAlign: 'center', fontSize: 12, color: 'var(--c-text-muted)' }}>
-        © 2026 浦北装修设计 · pboo.top
+        © 2026 浦北装修设计 · zhangw.eu.cc
       </div>
     </footer>
   );

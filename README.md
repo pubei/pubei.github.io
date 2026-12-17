@@ -71,7 +71,7 @@ python3 -m http.server 8080
 
 1. 提交代码到 `main` 分支
 2. GitHub Pages 自动构建并部署
-3. 访问：https://pboo.top
+3. 访问：https://zhangw.eu.cc
 
 ## 自动化脚本
 
@@ -104,7 +104,7 @@ MIT License
 ## 联系方式
 
 - 电话：134-1227-7880
-- 邮箱：contact@pboo.top
+- 邮箱：contact@zhangw.eu.cc
 - 地址：浦北县小江街道
 
 ---

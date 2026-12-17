@@ -7,7 +7,7 @@ new_footer_section = '''        <div class="footer-contact-section">
               <div class="contact-item"><span class="contact-icon">📞</span><div><span class="contact-label">电话</span><span class="contact-value">134-1227-7880</span></div></div>
               <div class="contact-item"><span class="contact-icon">📱</span><div><span class="contact-label">手机</span><span class="contact-value">13412277880</span></div></div>
               <div class="contact-item"><span class="contact-icon">📍</span><div><span class="contact-label">地址</span><span class="contact-value">浦北县小江街道XX路XX号</span></div></div>
-              <div class="contact-item"><span class="contact-icon">📧</span><div><span class="contact-label">邮箱</span><span class="contact-value">contact@pboo.top</span></div></div>
+              <div class="contact-item"><span class="contact-icon">📧</span><div><span class="contact-label">邮箱</span><span class="contact-value">contact@zhangw.eu.cc</span></div></div>
             </div>
           </div>
           
@@ -28,7 +28,7 @@ old_footer_section = '''        <div class="footer-contact">
             <div class="contact-item"><span class="contact-icon">📞</span><div><span class="contact-label">电话</span><span class="contact-value">134-1227-7880</span></div></div>
             <div class="contact-item"><span class="contact-icon">📱</span><div><span class="contact-label">手机</span><span class="contact-value">13412277880</span></div></div>
             <div class="contact-item"><span class="contact-icon">📍</span><div><span class="contact-label">地址</span><span class="contact-value">浦北县小江街道XX路XX号</span></div></div>
-            <div class="contact-item"><span class="contact-icon">📧</span><div><span class="contact-label">邮箱</span><span class="contact-value">contact@pboo.top</span></div></div>
+            <div class="contact-item"><span class="contact-icon">📧</span><div><span class="contact-label">邮箱</span><span class="contact-value">contact@zhangw.eu.cc</span></div></div>
           </div>
         </div>
         

@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pboo.top/sitemap.xml
+Sitemap: https://zhangw.eu.cc/sitemap.xml
 
 # Googlebot优化
 User-agent: Googlebot

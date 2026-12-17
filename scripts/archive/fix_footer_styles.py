@@ -6,7 +6,7 @@ new_contact_section = '''          <div class="footer-contact">
               <li><span class="footer-link-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-2.2 2.2a15.056 15.056 0 01-6.59-6.59l2.2-2.21a.96.96 0 00.25-1.01A11.36 11.36 0 018.62 3.99C8.62 3.45 8.17 3 7.63 3H4.02C3.48 3 3 3.48 3 4.02c0 9.39 7.61 17 17 17 .54 0 1.02-.48 1.02-1.02v-3.6c0-.54-.45-.99-.99-.99z"/></svg></span>电话：134-1227-7880</li>
               <li><span class="footer-link-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg></span>手机：13412277880</li>
               <li><span class="footer-link-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></span>地址：浦北县小江街道XX路XX号</li>
-              <li><span class="footer-link-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></span>邮箱：contact@pboo.top</li>
+              <li><span class="footer-link-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></span>邮箱：contact@zhangw.eu.cc</li>
             </ul>
           </div>
           
@@ -26,7 +26,7 @@ new_contact_section_emoji = '''          <div class="footer-contact">
               <li><span class="footer-link-icon">📞</span>电话：134-1227-7880</li>
               <li><span class="footer-link-icon">📱</span>手机：13412277880</li>
               <li><span class="footer-link-icon">📍</span>地址：浦北县小江街道XX路XX号</li>
-              <li><span class="footer-link-icon">📧</span>邮箱：contact@pboo.top</li>
+              <li><span class="footer-link-icon">📧</span>邮箱：contact@zhangw.eu.cc</li>
             </ul>
           </div>
           
@@ -46,7 +46,7 @@ old_contact_section_svg = '''          <div class="footer-contact">
               <li><span class="footer-link-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-2.2 2.2a15.056 15.056 0 01-6.59-6.59l2.2-2.21a.96.96 0 00.25-1.01A11.36 11.36 0 018.62 3.99C8.62 3.45 8.17 3 7.63 3H4.02C3.48 3 3 3.48 3 4.02c0 9.39 7.61 17 17 17 .54 0 1.02-.48 1.02-1.02v-3.6c0-.54-.45-.99-.99-.99z"/></svg></span> 电话：134-1227-7880</li>
               <li><span class="footer-link-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg></span> 手机：13412277880</li>
               <li><span class="footer-link-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></span> 地址：浦北县小江街道XX路XX号</li>
-              <li><span class="footer-link-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></span> 邮箱：contact@pboo.top</li>
+              <li><span class="footer-link-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></span> 邮箱：contact@zhangw.eu.cc</li>
             </ul>
           </div>
           
@@ -66,7 +66,7 @@ old_contact_section_emoji = '''          <div class="footer-contact">
               <li><span class="footer-link-icon">📞</span> 电话：134-1227-7880</li>
               <li><span class="footer-link-icon">📱</span> 手机：13412277880</li>
               <li><span class="footer-link-icon">📍</span> 地址：浦北县小江街道XX路XX号</li>
-              <li><span class="footer-link-icon">📧</span> 邮箱：contact@pboo.top</li>
+              <li><span class="footer-link-icon">📧</span> 邮箱：contact@zhangw.eu.cc</li>
             </ul>
           </div>
           
