@@ -357,6 +357,8 @@ body.nav-open .nav-toggle span::after { transform: rotate(-45deg); top: 0; }
 .hero-stats .st { padding: 16px 18px; border-radius: var(--r-md); background: rgba(255,255,255,.56); border: 1px solid rgba(255,255,255,.8); backdrop-filter: blur(14px); }
 .hero-stats b { display: block; font-size: clamp(21px, 2.2vw, 28px); font-family: var(--font-num); letter-spacing: -.02em; }
 .hero-stats span { font-size: 12.6px; color: var(--mist); }
+/* 数字滚动 span 需继承父级字号，避免被上一行压到 12.6px */
+.hero-stats b > span { font-size: inherit; color: inherit; font-family: inherit; letter-spacing: inherit; }
 
 /* 英雄视觉：玻璃房间 */
 .hero-visual { position: relative; aspect-ratio: 1 / .92; border-radius: var(--r-xl); }
@@ -473,7 +475,7 @@ textarea.input { min-height: 108px; resize: vertical; }
 /* ---------- 18. 响应式 ---------- */
 @media (max-width: 1080px) {
   .hero-grid { grid-template-columns: 1fr; }
-  .hero-visual { max-width: 560px; margin-inline: auto; }
+  .hero-visual { width: 100%; max-width: 560px; margin-inline: auto; }
   .g-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .foot-grid { grid-template-columns: 1fr 1fr; }
 }
