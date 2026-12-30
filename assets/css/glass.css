@@ -512,3 +512,7 @@ textarea.input { min-height: 108px; resize: vertical; }
 .case:hover .art .photo, .cs-card:hover .cs-art .photo { transform: scale(1.04); }
 .art-box { background: #e9eef6; }
 .room img.photo { border-radius: inherit; }
+
+/* 图库实拍图铺满容器（容器为 grid/auto 高度时必须绝对定位） */
+.art-box .photo, .cs-art .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.case .art .photo { width: 100%; height: 100%; object-fit: cover; }
