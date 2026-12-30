@@ -1,16 +1,9 @@
-node_modules/
-.next/
+# 系统与工具
 .DS_Store
 *.log
-dist/
-build/
 *.tmp
 .trae/
-.env.local
-.env
-.vercel
-.env*
-tsconfig.tsbuildinfo
-*.tsbuildinfo
+
+# Python 缓存（如需本地脚本）
 __pycache__/
 *.pyc

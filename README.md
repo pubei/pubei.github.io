@@ -43,7 +43,7 @@
 └── CNAME                 GitHub Pages 自定义域名
 ```
 
-`app/`、`components/`、`lib/`、`middleware.ts`、`next.config.js`、`package.json`、`vercel.json` 为早期 Next.js 版本源码，不参与 GitHub Pages 静态发布，保留备用。
+本仓库为纯静态站点，无构建步骤、无依赖安装，克隆后即可直接预览或部署。
 
 ## 功能模块
 
