@@ -79,3 +79,39 @@
     if (host) io.observe(host);
   }
 })();
+
+
+/* ============================================================
+   视频槽位：若 assets/media/wardrobe-install.mp4 存在，
+   自动替换 SVG 拆解动画（柜柜导出视频专用入口）
+   ============================================================ */
+(function videoSlot() {
+  "use strict";
+  var stage = document.querySelector(".wardrobe-stage");
+  if (!stage) return;
+  var src = "assets/media/wardrobe-install.mp4";
+  fetch(src, { method: "HEAD" })
+    .then(function (r) {
+      if (!r.ok) return;
+      var v = document.createElement("video");
+      v.className = "wd-video";
+      v.src = src;
+      v.muted = true;
+      v.loop = true;
+      v.autoplay = true;
+      v.controls = true;
+      v.playsInline = true;
+      v.setAttribute("playsinline", "");
+      v.setAttribute("aria-label", "衣柜安装实拍演示视频");
+      var svg = stage.querySelector(".wardrobe-svg");
+      if (svg) svg.remove();
+      stage.appendChild(v);
+      var p = document.getElementById("wdPlay");
+      var r2 = document.getElementById("wdReset");
+      if (p) p.style.display = "none";
+      if (r2) r2.style.display = "none";
+      var hint = document.getElementById("wdHint");
+      if (hint) hint.textContent = "柜柜导出的安装实拍演示 · 可暂停查看细节";
+    })
+    .catch(function () {});
+})();
