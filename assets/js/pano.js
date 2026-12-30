@@ -267,12 +267,12 @@
       const y = H * h.y + state.tilt;
       const r = 9;
       ctx.beginPath(); ctx.arc(x, y, r + 7, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(26,115,232,.18)"; ctx.fill();
+      ctx.fillStyle = "rgba(224,54,47,.18)"; ctx.fill();
       ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
       ctx.fillStyle = "#ffffff"; ctx.fill();
-      ctx.lineWidth = 3; ctx.strokeStyle = "#1a73e8"; ctx.stroke();
+      ctx.lineWidth = 3; ctx.strokeStyle = "#e0362f"; ctx.stroke();
       ctx.beginPath(); ctx.arc(x, y, 3.2, 0, Math.PI * 2);
-      ctx.fillStyle = "#1a73e8"; ctx.fill();
+      ctx.fillStyle = "#e0362f"; ctx.fill();
       h._x = x; h._y = y; h._i = i;
     });
 
