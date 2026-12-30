@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>在线测量 · 房间尺寸计算器 | 浦北全屋定制</title>
+<meta name="description" content="在线测量工具：输入房间长宽高与柜体配置，自动计算地面面积、墙面面积、投影面积与延米，一键生成测量单并导出。">
+<meta name="keywords" content="在线测量,量房工具,面积计算,全屋定制测量,投影面积,延米计算">
+<link rel="canonical" href="https://zhangw.eu.cc/v2/measure.html">
+<meta property="og:url" content="https://zhangw.eu.cc/v2/measure.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/glass.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231a73e8'/%3E%3Cpath d='M9 21V11l7 5 7-5v10' stroke='white' stroke-width='2.2' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+.measure-layout { display: grid; grid-template-columns: 1.02fr .98fr; gap: clamp(16px, 2.4vw, 30px); align-items: start; }
+.room-card { padding: 18px; border-radius: var(--r-md); background: rgba(255,255,255,.56); border: 1px solid var(--line); display: grid; gap: 12px; }
+.room-card .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.room-card .rm-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.room-card .rm-head b { font-size: 14.5px; }
+.room-card .del { border: 0; background: rgba(229,72,77,.1); color: #c9333a; border-radius: var(--r-pill); padding: 5px 12px; font-size: 12.4px; font-weight: 700; cursor: pointer; }
+.room-card .del:hover { background: rgba(229,72,77,.18); }
+.res-line { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--line); font-size: 14px; }
+.res-line:last-child { border-bottom: 0; }
+.res-line b { font-family: var(--font-num); font-size: 16px; }
+.res-hero { text-align: center; padding: 20px 0 12px; }
+.res-hero b { display: block; font-family: var(--font-num); font-size: clamp(34px, 4.4vw, 52px); letter-spacing: -.03em; line-height: 1; }
+.res-hero span { font-size: 12.6px; color: var(--mist); letter-spacing: .12em; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 13.4px; }
+.tbl th, .tbl td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); }
+.tbl th { font-size: 12.2px; color: var(--mist); font-weight: 700; letter-spacing: .04em; }
+.tbl td:last-child, .tbl th:last-child { text-align: right; font-family: var(--font-num); }
+@media (max-width: 980px) { .measure-layout { grid-template-columns: 1fr; } .room-card .grid4 { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<div class="liquid-bg"><span class="blob blob-1"></span><span class="blob blob-2"></span><span class="blob blob-3"></span></div>
+<div class="grain"></div>
+
+<header class="site-head">
+  <div class="wrap"><div class="bar">
+    <a class="brand" href="index.html"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 4l9 6.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg></span><span><b>浦北全屋定制</b><span>PU BEI · CUSTOM LIVING</span></span></a>
+    <nav class="nav" id="nav">
+      <a href="index.html">首页</a><a href="products.html">全屋定制</a><a href="design.html">装修设计</a>
+      <a href="showroom.html">720 展厅</a><a href="measure.html">在线测量</a><a href="quote.html">智能报价</a>
+      <a href="cases.html">实景案例</a><a href="reviews.html">客户评价</a><a href="about.html">关于我们</a>
+    </nav>
+    <div class="head-act"><a class="btn btn-sm" href="contact.html">免费预约设计</a></div>
+    <button class="nav-toggle" aria-label="打开导航" aria-expanded="false"><span></span></button>
+  </div></div>
+</header>
+
+<main>
+  <section class="hero" style="padding-bottom:clamp(30px,4vw,56px)">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow"><span class="dot"></span>在线测量 · 免上门初算</span>
+        <h1 class="h-display" style="font-size:clamp(30px,4.4vw,54px)">把你的房间尺寸，<span class="grad-text">变成数据</span></h1>
+        <p class="lead">输入每个房间的长、宽、高，选择柜体配置，系统会自动算出面积、投影面积、延米与板材估算，并生成可直接发给设计师的测量单。</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="measure-layout">
+        <!-- 输入区 -->
+        <div class="glass g-card" data-reveal>
+          <div class="row" style="justify-content:space-between">
+            <h2 class="h-card">房间清单</h2>
+            <button class="btn btn-ghost btn-sm" id="addRoom">+ 添加房间</button>
+          </div>
+          <div class="stack mt-s" id="rooms"></div>
+
+          <div class="divider mt-m"></div>
+          <div class="grid4" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div class="field">
+              <label for="doorCount">门洞数量（每樘扣 1.8㎡）</label>
+              <input class="input" id="doorCount" type="number" min="0" max="20" value="2">
+            </div>
+            <div class="field">
+              <label for="winCount">窗洞数量（每樘扣 2.4㎡）</label>
+              <input class="input" id="winCount" type="number" min="0" max="20" value="3">
+            </div>
+          </div>
+
+          <div class="row mt-m">
+            <button class="btn" id="calcBtn">开始计算</button>
+            <button class="btn btn-ghost" id="exportBtn">导出测量单</button>
+            <button class="btn btn-ghost" id="clearBtn">清空</button>
+          </div>
+          <p class="form-note mt-s">提示：所有尺寸单位为米，保留两位小数；柜体按「投影面积」与「延米」双口径估算，仅作前期参考。</p>
+        </div>
+
+        <!-- 结果区 -->
+        <div class="glass g-card" data-reveal data-d="1" id="resultCard">
+          <h2 class="h-card">测算结果</h2>
+          <div class="res-hero">
+            <b id="totalArea">—</b>
+            <span>合计地面面积（㎡）</span>
+          </div>
+          <div id="resLines"></div>
+          <div class="divider mt-m"></div>
+          <h3 class="h-card mt-s" style="font-size:15px">分房间明细</h3>
+          <div style="overflow-x:auto">
+            <table class="tbl" id="roomTable">
+              <thead><tr><th>房间</th><th>地面㎡</th><th>墙㎡</th><th>投影㎡</th><th>延米</th></tr></thead>
+              <tbody><tr><td colspan="5" class="muted">尚未计算</td></tr></tbody>
+            </table>
+          </div>
+          <p class="tiny mt-s" id="suggest"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-tight">
+    <div class="wrap">
+      <div class="g-grid g-3">
+        <div class="glass g-card" data-reveal>
+          <h3 class="h-card">为什么先在线测量</h3>
+          <p class="mt-s">量房前先有数据，沟通效率至少提升一半。你的尺寸越准，第一次方案的偏差就越小。</p>
+        </div>
+        <div class="glass g-card" data-reveal data-d="1">
+          <h3 class="h-card">测量要点</h3>
+          <p class="mt-s">量净尺寸（不含踢脚线），同一面墙取上中下三点取最小值；门窗洞口单独记录宽度与高度。</p>
+        </div>
+        <div class="glass g-card" data-reveal data-d="2">
+          <h3 class="h-card">下一步</h3>
+          <p class="mt-s">把导出的测量单发给我们，设计师会给出 720° 方案预览与明细报价；也可以直接上门复尺。</p>
+          <a class="btn btn-sm mt-s" href="contact.html">发送给设计师</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="glass foot-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 4l9 6.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg></span><span><b>浦北全屋定制</b><span>PU BEI · CUSTOM LIVING</span></span></a>
+        <p class="tiny mt-s">浦北本地全屋定制与装修设计一体化服务商。</p>
+        <p class="tiny mt-s">咨询热线：<b style="color:var(--ink)">134-1227-7880</b></p>
+      </div>
+      <div><h4>产品与工具</h4><a href="products.html">全屋定制</a><a href="quote.html">智能报价</a><a href="measure.html">在线测量</a><a href="showroom.html">720° 展厅</a></div>
+      <div><h4>了解我们</h4><a href="design.html">装修设计</a><a href="cases.html">实景案例</a><a href="reviews.html">客户评价</a><a href="about.html">关于我们</a></div>
+      <div><h4>服务与支持</h4><a href="contact.html">免费预约</a><a href="faq.html">常见问题</a><a href="privacy.html">隐私政策</a><a href="terms.html">服务条款</a><a href="sitemap.html">网站地图</a></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> 浦北全屋定制 · 保留所有权利</span>
+      <span><a href="privacy.html">隐私政策</a> · <a href="terms.html">服务条款</a> · <a href="sitemap.html">网站地图</a></span>
+    </div>
+  </div>
+</footer>
+<button class="scroll-top" aria-label="回到顶部"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script src="assets/js/app.js"></script>
+<script src="assets/js/measure.js"></script>
+</body>
+</html>

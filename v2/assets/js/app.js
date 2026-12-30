@@ -1,0 +1,185 @@
+/* ============================================================
+   公共脚本：导航 / 滚动动画 / 提示 / 表单校验 / 数字滚动
+   ============================================================ */
+(function () {
+  "use strict";
+
+  /* ---------- 图标 ---------- */
+  const ICONS = {
+    ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',
+    bad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>',
+    star: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>'
+  };
+  window.PB_ICONS = ICONS;
+
+  /* ---------- 提示 ---------- */
+  function toast(message, type) {
+    let host = document.querySelector(".toast-host");
+    if (!host) {
+      host = document.createElement("div");
+      host.className = "toast-host";
+      document.body.appendChild(host);
+    }
+    const ok = type !== "bad";
+    const el = document.createElement("div");
+    el.className = "toast " + (ok ? "ok" : "bad");
+    el.innerHTML = '<span class="ti">' + (ok ? ICONS.ok : ICONS.bad) + "</span><span>" + message + "</span>";
+    host.appendChild(el);
+    setTimeout(() => {
+      el.classList.add("out");
+      setTimeout(() => el.remove(), 420);
+    }, 3200);
+  }
+  window.pbToast = toast;
+
+  /* ---------- 手机号校验（11 位国内手机号） ---------- */
+  function isPhone(v) {
+    return /^1[3-9]\d{9}$/.test(String(v || "").replace(/[\s-]/g, ""));
+  }
+  window.pbIsPhone = isPhone;
+
+  /* ---------- 页头滚动 + 移动导航 ---------- */
+  const head = document.querySelector(".site-head");
+  const onScroll = () => {
+    if (head) head.classList.toggle("scrolled", window.scrollY > 12);
+    const top = document.querySelector(".scroll-top");
+    if (top) top.classList.toggle("on", window.scrollY > 620);
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  const toggle = document.querySelector(".nav-toggle");
+  if (toggle) {
+    toggle.addEventListener("click", () => {
+      document.body.classList.toggle("nav-open");
+      toggle.setAttribute("aria-expanded", document.body.classList.contains("nav-open") ? "true" : "false");
+    });
+    document.querySelectorAll(".nav a").forEach((a) =>
+      a.addEventListener("click", () => document.body.classList.remove("nav-open"))
+    );
+  }
+
+  /* ---------- 当前页高亮 ---------- */
+  (function markActive() {
+    const path = location.pathname.replace(/\/$/, "/index.html").split("/").pop() || "index.html";
+    document.querySelectorAll(".nav a[href]").forEach((a) => {
+      const href = a.getAttribute("href").split("/").pop();
+      if (href && href === path) a.classList.add("active");
+    });
+  })();
+
+  /* ---------- 滚动揭示 ---------- */
+  const revealEls = document.querySelectorAll("[data-reveal]");
+  if (revealEls.length) {
+    if (!("IntersectionObserver" in window)) {
+      revealEls.forEach((el) => el.classList.add("in"));
+    } else {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("in");
+              io.unobserve(e.target);
+            }
+          });
+        },
+        { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+      );
+      revealEls.forEach((el) => io.observe(el));
+    }
+  }
+
+  /* ---------- 数字滚动 ---------- */
+  const counters = document.querySelectorAll("[data-count]");
+  if (counters.length && "IntersectionObserver" in window) {
+    const cio = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          const el = e.target;
+          const target = parseFloat(el.dataset.count);
+          const dec = (el.dataset.dec | 0);
+          const suffix = el.dataset.suffix || "";
+          const dur = 1400;
+          const t0 = performance.now();
+          const tick = (t) => {
+            const p = Math.min(1, (t - t0) / dur);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = (target * eased).toFixed(dec) + suffix;
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+          cio.unobserve(el);
+        });
+      },
+      { threshold: 0.5 }
+    );
+    counters.forEach((el) => cio.observe(el));
+  }
+
+  /* ---------- 按钮水波纹 ---------- */
+  document.addEventListener("pointerdown", (e) => {
+    const btn = e.target.closest(".btn");
+    if (!btn || btn.disabled) return;
+    const rect = btn.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height);
+    const span = document.createElement("span");
+    span.className = "ripple";
+    span.style.width = span.style.height = size + "px";
+    span.style.left = e.clientX - rect.left - size / 2 + "px";
+    span.style.top = e.clientY - rect.top - size / 2 + "px";
+    btn.appendChild(span);
+    setTimeout(() => span.remove(), 640);
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  document.querySelectorAll(".scroll-top").forEach((el) =>
+    el.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }))
+  );
+
+  /* ---------- 年份 ---------- */
+  document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
+
+  /* ---------- 折叠面板 ---------- */
+  document.querySelectorAll("[data-acc] .acc-item").forEach((item) => {
+    const q = item.querySelector(".acc-q");
+    if (!q) return;
+    q.addEventListener("click", () => {
+      const open = item.classList.contains("open");
+      item.parentElement.querySelectorAll(".acc-item").forEach((i) => i.classList.remove("open"));
+      if (!open) item.classList.add("open");
+    });
+  });
+
+  /* ---------- 预约表单（通用） ---------- */
+  const bookForm = document.querySelector("[data-book-form]");
+  if (bookForm) {
+    bookForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = bookForm.querySelector('[name="name"]');
+      const phone = bookForm.querySelector('[name="phone"]');
+      const errBox = bookForm.querySelector(".err-msg");
+      const setErr = (msg, field) => {
+        if (errBox) errBox.textContent = msg;
+        [name, phone].forEach((f) => f && f.classList.remove("err"));
+        if (field) field.classList.add("err");
+      };
+      if (!name.value.trim()) return setErr("请填写您的称呼", name);
+      if (!isPhone(phone.value)) return setErr("请填写 11 位手机号", phone);
+      // 反垃圾：蜜罐字段被填写则静默丢弃
+      const honey = bookForm.querySelector('[name="company_website"]');
+      if (honey && honey.value) return;
+      setErr("");
+      const data = Object.fromEntries(new FormData(bookForm).entries());
+      delete data.company_website;
+      const list = JSON.parse(localStorage.getItem("pb_bookings") || "[]");
+      list.unshift({ ...data, at: new Date().toISOString() });
+      localStorage.setItem("pb_bookings", JSON.stringify(list.slice(0, 30)));
+      bookForm.reset();
+      toast("预约已提交，我们将在 2 小时内与您联系");
+    });
+  }
+
+  /* ---------- 站点小工具：读取 URL 参数 ---------- */
+  window.pbParam = (k) => new URLSearchParams(location.search).get(k);
+})();
