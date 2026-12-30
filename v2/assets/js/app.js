@@ -105,7 +105,8 @@
           const tick = (t) => {
             const p = Math.min(1, (t - t0) / dur);
             const eased = 1 - Math.pow(1 - p, 3);
-            el.textContent = (target * eased).toFixed(dec) + suffix;
+            const v = target * eased;
+            el.textContent = (dec ? v.toFixed(dec) : Math.round(v).toLocaleString("en-US")) + suffix;
             if (p < 1) requestAnimationFrame(tick);
           };
           requestAnimationFrame(tick);

@@ -28,6 +28,10 @@
 .wd-meta { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 14px; font-size: 13.4px; color: var(--slate); }
 .wd-meta b { color: var(--ink); font-family: var(--font-num); }
 
+/* ---------- 动画区栅格 ---------- */
+.wd-grid { display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: clamp(20px, 3vw, 46px); }
+@media (max-width: 1080px) { .wd-grid { grid-template-columns: 1fr; } }
+
 /* ---------- 案例卡 ---------- */
 .case { position: relative; border-radius: var(--r-lg); overflow: hidden; min-height: 260px; display: flex; flex-direction: column; justify-content: flex-end; }
 .case .art { position: absolute; inset: 0; z-index: 0; }
@@ -218,7 +222,7 @@
   <!-- ========== 衣柜安装动画 ========== -->
   <section id="wardrobe">
     <div class="wrap">
-      <div class="g-grid" style="grid-template-columns:.85fr 1.15fr;align-items:center;gap:clamp(20px,3vw,46px)">
+      <div class="wd-grid">
         <div class="sec-head" data-reveal>
           <span class="eyebrow"><span class="dot"></span>工艺演示</span>
           <h2 class="h-sec">衣柜是怎么<span class="grad-text">装</span>起来的</h2>
@@ -249,6 +253,8 @@
               <g class="wd-part" data-step="0"><rect x="96" y="300" width="288" height="20" rx="5" fill="url(#wBoard2)" filter="url(#wShadow)"/></g>
               <!-- 2 侧板 -->
               <g class="wd-part" data-step="1">
+                <rect x="116" y="92" width="248" height="208" rx="4" fill="#f2e8d8"/>
+                <rect x="116" y="92" width="248" height="208" rx="4" fill="none" stroke="#e3d3ba" stroke-width="1.5"/>
                 <rect x="96" y="80" width="20" height="226" rx="5" fill="url(#wBoard)" filter="url(#wShadow)"/>
                 <rect x="364" y="80" width="20" height="226" rx="5" fill="url(#wBoard)" filter="url(#wShadow)"/>
                 <rect x="96" y="76" width="288" height="16" rx="5" fill="url(#wBoard2)" filter="url(#wShadow)"/>
