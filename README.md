@@ -32,6 +32,7 @@
 ├── sitemap.html          HTML 网站地图
 ├── 404.html              404 页面
 ├── assets/css/glass.css  设计系统（令牌 / 玻璃基元 / 组件 / 响应式）
+├── assets/images/real/   实拍图（Unsplash 免费商用授权，本地下裁避免外链失效）
 ├── assets/js/app.js      公共脚本（导航 / 滚动揭示 / 数字滚动 / 提示 / 表单校验）
 ├── assets/js/pano.js     720° 全景引擎
 ├── assets/js/wardrobe.js 衣柜安装动画时序
