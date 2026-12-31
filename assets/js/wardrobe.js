@@ -89,10 +89,11 @@
   "use strict";
   var stage = document.querySelector(".wardrobe-stage");
   if (!stage) return;
-  var src = "assets/media/wardrobe-install.mp4";
-  fetch(src, { method: "HEAD" })
-    .then(function (r) {
-      if (!r.ok) return;
+  fetch("assets/media/manifest.json", { cache: "no-store" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (m) {
+      if (!m || !m.wardrobeVideo) return;
+      var src = m.src || "assets/media/wardrobe-install.mp4";
       var v = document.createElement("video");
       v.className = "wd-video";
       v.src = src;
