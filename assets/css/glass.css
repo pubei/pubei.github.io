@@ -828,3 +828,10 @@ html[data-theme="dark"] .ss-list li { color: var(--graphite); }
 }
 .pano-rooms button:hover { transform: translateY(-1px); background: rgba(224, 54, 47, .55); }
 .pano-rooms button.on { background: linear-gradient(135deg, #e0362f, #ff6a4d); border-color: transparent; }
+
+
+/* ---------- 28. 首页模块卡实景图 ---------- */
+.g-card .g-thumb { position: relative; display: block; aspect-ratio: 16 / 10; border-radius: var(--r-md); overflow: hidden; margin-bottom: 14px; }
+.g-card .g-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s var(--ease-out); }
+.g-card:hover .g-thumb img { transform: scale(1.06); }
+@media (max-width: 560px) { .g-card .g-thumb { aspect-ratio: 16 / 9; } }
