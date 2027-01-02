@@ -261,6 +261,29 @@
     update();
   })();
 
+
+  /* ---------- 页面转场（无原生 View Transitions 时的淡出兜底） ---------- */
+  (function pageTransition() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.CSS && CSS.supports && CSS.supports("view-transition-name: root")) return;
+    document.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.button !== 0) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest ? e.target.closest("a") : null;
+      if (!a) return;
+      var href = a.getAttribute("href");
+      if (!href || /^(#|https?:|mailto:|tel:|javascript:)/i.test(href)) return;
+      if (a.target === "_blank" || a.hasAttribute("download")) return;
+      if (href.indexOf("#") > -1) return;
+      e.preventDefault();
+      document.documentElement.classList.add("leaving");
+      window.setTimeout(function () { window.location.href = a.href; }, 165);
+    }, true);
+    window.addEventListener("pageshow", function () {
+      document.documentElement.classList.remove("leaving");
+    });
+  })();
+
   /* ---------- 站点小工具：读取 URL 参数 ---------- */
   window.pbParam = (k) => new URLSearchParams(location.search).get(k);
 })();
