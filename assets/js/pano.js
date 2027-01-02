@@ -14,7 +14,76 @@
   pano.height = PANO_H;
   const p = pano.getContext("2d");
 
-  /* ---------- 1. 绘制全景底图 ---------- */
+
+  /* ---------- 实景照片全景（镜像无缝平铺） ---------- */
+  const ROOMS = [
+    { name: "客厅", src: "assets/images/real/real-16.jpg" },
+    { name: "厨房", src: "assets/images/real/real-04.jpg" },
+    { name: "卧室", src: "assets/images/real/real-19.jpg" },
+    { name: "书房", src: "assets/images/real/real-08.jpg" }
+  ];
+  const roomCache = {};
+  let curRoom = 0;
+
+  function paintPhoto(img) {
+    p.clearRect(0, 0, PANO_W, PANO_H);
+    const scale = PANO_H / img.height;
+    const w = Math.max(1, Math.round(img.width * scale));
+    let x = 0, flip = false;
+    while (x < PANO_W) {
+      p.save();
+      if (flip) { p.translate(x + w, 0); p.scale(-1, 1); p.drawImage(img, 0, 0, w, PANO_H); }
+      else { p.drawImage(img, x, 0, w, PANO_H); }
+      p.restore();
+      x += w; flip = !flip;
+    }
+  }
+
+  function markRooms() {
+    const btns = document.querySelectorAll(".pano-rooms button");
+    btns.forEach(function (b, k) { b.classList.toggle("on", k === curRoom); });
+  }
+
+  function setRoom(k) {
+    curRoom = k;
+    const r = ROOMS[k];
+    if (roomCache[r.src]) {
+      paintPhoto(roomCache[r.src]);
+      if (typeof render === "function") render();
+      markRooms();
+      return;
+    }
+    const im = new Image();
+    im.onload = function () {
+      roomCache[r.src] = im;
+      paintPhoto(im);
+      if (typeof render === "function") render();
+      markRooms();
+    };
+    im.onerror = function () {
+      drawPano();
+      if (typeof render === "function") render();
+      markRooms();
+    };
+    im.src = r.src;
+  }
+
+  function buildRoomBar() {
+    const host = cv.parentNode;
+    if (!host || host.querySelector(".pano-rooms")) return;
+    const bar = document.createElement("div");
+    bar.className = "pano-rooms";
+    ROOMS.forEach(function (r, k) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = r.name;
+      b.addEventListener("click", function (e) { e.stopPropagation(); setRoom(k); });
+      bar.appendChild(b);
+    });
+    host.appendChild(bar);
+  }
+
+  /* ---------- 1. 绘制全景底图（兜底） ---------- */
   function drawPano() {
     const horizon = PANO_H * 0.58;
 
@@ -192,6 +261,8 @@
   }
 
   drawPano();
+  buildRoomBar();
+  setRoom(0);
 
   /* ---------- 2. 视图状态 ---------- */
   const state = {

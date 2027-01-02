@@ -812,3 +812,19 @@ html[data-theme="dark"] .ss-list li { color: var(--graphite); }
 /* 共享标题：转场时保持字重与行高一致，避免跳变 */
 .cs-body h3, .case-detail h1 { will-change: transform; }
 ::view-transition-group(*) { animation-duration: .58s; }
+
+
+/* ---------- 27. 设计页实景图 + 展厅房间切换 ---------- */
+.ds-style .ds-art img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s var(--ease-out); }
+.ds-style:hover .ds-art img { transform: scale(1.05); }
+.hero-visual .room img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pano-rooms { position: absolute; left: 14px; top: 14px; display: flex; gap: 8px; flex-wrap: wrap; z-index: 3; }
+.pano-rooms button {
+  padding: 7px 14px; border-radius: var(--r-pill); cursor: pointer;
+  font-size: 12.8px; font-weight: 700; color: #fff;
+  background: rgba(16, 20, 26, .45); border: 1px solid rgba(255, 255, 255, .28);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  transition: background .25s, transform .25s;
+}
+.pano-rooms button:hover { transform: translateY(-1px); background: rgba(224, 54, 47, .55); }
+.pano-rooms button.on { background: linear-gradient(135deg, #e0362f, #ff6a4d); border-color: transparent; }
