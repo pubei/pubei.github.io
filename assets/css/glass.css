@@ -918,24 +918,26 @@ html[data-theme="dark"] .ss-list li { color: var(--graphite); }
 .rv-card:hover .rv-thumb img { transform: scale(1.05); }
 
 /* ---------- 37. iOS 独立模式：红色状态栏 + 安全区适配 ---------- */
-/* 状态栏色带：Safari 浏览时 env()=0，不产生视觉影响；主屏独立运行时铺满顶部安全区 */
+/* 状态栏色带：Safari 普通浏览时 env()=0 不会显示；主屏/独立运行时铺满顶部安全区 */
 body::before {
   content: ""; position: fixed; left: 0; right: 0; top: 0;
   height: env(safe-area-inset-top, 0px);
   background: #e0362f;
   z-index: 9999; pointer-events: none;
 }
-@supports (padding: env(safe-area-inset-top)) {
-  /* 整体下移，避免内容钻到状态栏下面；底部避开 Home 指示条 */
+/* 仅在独立运行（添加到主屏幕）时整体让位，避免影响 Safari 内的正常浏览 */
+@media (display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui) {
   body {
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
-  /* 吸顶导航贴着色带下沿，不压住红色条 */
+  /* 吸顶导航贴住色带下沿，滚动时不压住红色条 */
   .site-head { top: env(safe-area-inset-top, 0px); }
   .toast-host { top: calc(18px + env(safe-area-inset-top, 0px)); }
+  /* 回到顶部按钮避开 Home 指示条 */
   .scroll-top { bottom: calc(22px + env(safe-area-inset-bottom, 0px)); }
-}
-@media (max-width: 860px) {
-  .nav { top: calc(78px + env(safe-area-inset-top, 0px)); }
+  /* 移动端下拉导航同步下移 */
+  @media (max-width: 860px) {
+    .nav { top: calc(78px + env(safe-area-inset-top, 0px)); }
+  }
 }
