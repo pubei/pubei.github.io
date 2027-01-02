@@ -902,3 +902,11 @@ html[data-theme="dark"] .ss-list li { color: var(--graphite); }
 .fc-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s var(--ease-out); }
 .faq-cat:hover .fc-thumb img { transform: scale(1.08); }
 @media (max-width: 560px) { .fc-thumb { width: 54px; height: 54px; border-radius: 12px; } }
+
+
+/* ---------- 35. 智能报价 · 空间选项淡色缩略图 ---------- */
+.q-item .q-th { width: 34px; height: 34px; flex: 0 0 auto; border-radius: 9px; overflow: hidden; position: relative; opacity: .5; transition: opacity .3s var(--ease-out), transform .3s var(--ease-out); }
+.q-item .q-th img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.q-item:hover .q-th { opacity: .8; }
+.q-item.on .q-th { opacity: 1; transform: scale(1.05); }
+@media (max-width: 560px) { .q-item .q-th { width: 30px; height: 30px; border-radius: 8px; } }

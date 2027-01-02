@@ -27,10 +27,17 @@
   let lastQuote = null;
 
   /* ---------- 渲染品类 ---------- */
+  const PHOTO = {
+    wardrobe: "real-19.jpg", kitchen: "real-04.jpg", bookcase: "real-08.jpg",
+    shoe: "real-14.jpg", tv: "real-18.jpg", tatami: "real-05.jpg",
+    balcony: "real-11.jpg", desk: "real-02.jpg", panel: "real-03.jpg", light: "real-07.jpg"
+  };
+
   function renderCats() {
     host.innerHTML = CATS.map(function (c) {
       return '<div class="q-item' + (c.on ? " on" : "") + '" data-id="' + c.id + '">' +
         '<label class="nm"><input type="checkbox" ' + (c.on ? "checked" : "") + ' data-check="' + c.id + '">' +
+          '<span class="q-th"><img src="assets/images/real/' + (PHOTO[c.id] || "real-19.jpg") + '" alt="" loading="lazy" decoding="async"></span>' +
           c.name + '<span class="price">¥' + c.price + " / " + c.unit + "</span></label>" +
         '<div class="qty"><input type="number" min="0" step="0.5" value="' + c.qty + '" data-qty="' + c.id + '"><span>' + c.unit + "</span></div>" +
       "</div>";
