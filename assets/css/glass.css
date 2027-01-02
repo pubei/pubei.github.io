@@ -701,7 +701,7 @@ html[data-theme="dark"] .mq-item b { color: var(--ink); }
 /* ---------- 24. 滚动叙事：吸顶舞台 ---------- */
 .story { position: relative; height: 340vh; }
 .story-sticky { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; overflow: hidden; }
-.story-grid { display: grid; grid-template-columns: .92fr 1.08fr; gap: clamp(28px, 5vw, 76px); align-items: center; width: 100%; }
+.story-grid { display: grid; grid-template-columns: .92fr 1.08fr; gap: clamp(28px, 5vw, 76px); align-items: center; }
 .story-h { margin-top: 16px; }
 .story-steps { position: relative; min-height: 320px; margin-top: 20px; }
 .story-step {
