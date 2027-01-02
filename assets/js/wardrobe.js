@@ -3,7 +3,7 @@
    ============================================================ */
 (function () {
   "use strict";
-  const stage = document.querySelector(".wardrobe-svg");
+  const stage = document.querySelector(".wardrobe-stage");
   if (!stage) return;
 
   const parts = Array.from(stage.querySelectorAll(".wd-part"));
