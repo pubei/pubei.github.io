@@ -888,3 +888,9 @@ html[data-theme="dark"] .ss-list li { color: var(--graphite); }
 }
 .wd-bar { display: block; width: 132px; height: 4px; border-radius: 99px; background: rgba(255, 255, 255, .35); overflow: hidden; }
 .wd-bar b { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #e0362f, #ff8a5c); transition: width .5s var(--ease-out); }
+
+
+/* ---------- 33. 联系我们 · 服务区域卡实景图 ---------- */
+.ct-area .ct-thumb { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-md); overflow: hidden; margin-bottom: 14px; }
+.ct-area .ct-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s var(--ease-out); }
+.ct-area:hover .ct-thumb img { transform: scale(1.06); }
