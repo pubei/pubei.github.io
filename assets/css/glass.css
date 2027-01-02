@@ -894,3 +894,11 @@ html[data-theme="dark"] .ss-list li { color: var(--graphite); }
 .ct-area .ct-thumb { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-md); overflow: hidden; margin-bottom: 14px; }
 .ct-area .ct-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s var(--ease-out); }
 .ct-area:hover .ct-thumb img { transform: scale(1.06); }
+
+
+/* ---------- 34. 常见问题分类卡缩略图 ---------- */
+.fc-head { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+.fc-thumb { width: 64px; height: 64px; flex: 0 0 auto; border-radius: 14px; overflow: hidden; position: relative; }
+.fc-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s var(--ease-out); }
+.faq-cat:hover .fc-thumb img { transform: scale(1.08); }
+@media (max-width: 560px) { .fc-thumb { width: 54px; height: 54px; border-radius: 12px; } }
