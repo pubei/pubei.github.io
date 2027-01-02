@@ -1,11 +1,11 @@
 /* 浦北全屋定制 PWA Service Worker */
-const CACHE = "pb-site-v2";
+const CACHE = "pb-site-v3";
 const SHELL = [
   "./", "./index.html", "./manifest.webmanifest",
-  "./assets/css/glass.css?v=54", "./assets/css/fonts.css?v=54",
-  "./assets/js/app.js?v=54", "./assets/js/wardrobe.js?v=54",
-  "./assets/js/measure.js?v=54", "./assets/js/quote.js?v=54",
-  "./assets/js/reviews.js?v=54", "./assets/js/pano.js?v=54",
+  "./assets/css/glass.css?v=55", "./assets/css/fonts.css?v=55",
+  "./assets/js/app.js?v=55", "./assets/js/wardrobe.js?v=55",
+  "./assets/js/measure.js?v=55", "./assets/js/quote.js?v=55",
+  "./assets/js/reviews.js?v=55", "./assets/js/pano.js?v=55",
   "./assets/images/icon-192.png", "./assets/images/icon-512.png",
   "./assets/images/logo.png", "./offline.html"
 ];
