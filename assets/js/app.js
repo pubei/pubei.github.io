@@ -198,8 +198,6 @@
         b.innerHTML = t === "dark" ? SUN : MOON;
         b.setAttribute("aria-label", t === "dark" ? "切换到浅色模式" : "切换到深色模式");
       }
-      var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute("content", t === "dark" ? "#0c0f14" : "#f7f8fa");
     }
     apply(current);
     var bar = document.querySelector(".site-head .bar");
