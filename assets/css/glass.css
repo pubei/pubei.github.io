@@ -634,3 +634,65 @@ html[data-theme="dark"] .theme-toggle { background: rgba(255, 255, 255, .08); co
 
 /* ---------- 22. 衣柜安装视频 ---------- */
 .wd-video { width: 100%; max-width: 560px; border-radius: var(--r-md); display: block; background: #0f1319; box-shadow: var(--sh-2); }
+
+
+/* ---------- 23. 设计刷新：更年轻、更商务 ---------- */
+:root {
+  --page: 1280px;
+  --r-sm: 16px;
+  --r-md: 22px;
+  --r-lg: 32px;
+  --r-xl: 44px;
+  --sec: clamp(72px, 9vw, 132px);
+  --grad-hot: linear-gradient(118deg, #e0362f 0%, #ff6a4d 46%, #ffb27a 100%);
+}
+body { font-size: 16px; line-height: 1.86; }
+.h-display { letter-spacing: -.038em; line-height: 1.02; }
+.h-sec { letter-spacing: -.028em; }
+.lead { line-height: 1.92; }
+
+/* 按钮：高光扫过 + 按压反馈 */
+.btn { position: relative; overflow: hidden; isolation: isolate; }
+.btn::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(100deg, transparent 22%, rgba(255,255,255,.42) 48%, transparent 74%);
+  transform: translateX(-125%); transition: transform .9s cubic-bezier(.22,1,.36,1);
+}
+.btn:hover::after { transform: translateX(125%); }
+.btn:active { transform: translateY(1px) scale(.995); }
+
+/* 首屏社交证明 */
+.hero-social { display: flex; align-items: center; gap: 14px; margin-top: 24px; flex-wrap: wrap; }
+.avatars { display: flex; }
+.avatars span {
+  width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 12.5px; font-weight: 800; color: #fff; margin-left: -10px;
+  border: 2px solid #fff; box-shadow: 0 6px 14px -6px rgba(15,23,42,.5);
+}
+.avatars span:first-child { margin-left: 0; }
+.avatars span:nth-child(1) { background: linear-gradient(135deg,#e0362f,#ff8a5c); }
+.avatars span:nth-child(2) { background: linear-gradient(135deg,#2b6cff,#63a2ff); }
+.avatars span:nth-child(3) { background: linear-gradient(135deg,#d99a4e,#f2c98a); }
+.avatars span:nth-child(4) { background: linear-gradient(135deg,#1f9d8b,#57c9b6); }
+.avatars span:nth-child(5) { background: linear-gradient(135deg,#6b5bd2,#a99bf0); }
+.hs-txt { font-size: 13px; color: var(--slate); line-height: 1.5; }
+.hs-txt b { color: var(--ink); font-weight: 800; }
+.hs-rate { font-family: var(--font-num); font-weight: 800; color: #b8862f; }
+
+/* 信任跑马灯 */
+.marquee {
+  position: relative; overflow: hidden; padding: 15px 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+.marquee-track { display: flex; gap: 36px; width: max-content; animation: mq 42s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.mq-item { display: flex; align-items: center; gap: 10px; font-size: 13.4px; font-weight: 700; color: var(--slate); white-space: nowrap; letter-spacing: .01em; }
+.mq-item i { width: 7px; height: 7px; border-radius: 50%; background: var(--grad-hot); box-shadow: 0 0 0 4px rgba(224,54,47,.1); flex: 0 0 auto; }
+.mq-item b { font-family: var(--font-num); font-weight: 800; color: var(--ink); }
+@keyframes mq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+
+html[data-theme="dark"] .avatars span { border-color: rgba(255,255,255,.18); }
+html[data-theme="dark"] .hs-rate { color: #e2c48c; }
+html[data-theme="dark"] .mq-item b { color: var(--ink); }
