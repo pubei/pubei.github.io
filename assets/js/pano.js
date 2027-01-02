@@ -15,7 +15,7 @@
   const p = pano.getContext("2d");
 
 
-  /* ---------- 实景照片全景（镜像无缝平铺） ---------- */
+  /* ---------- 照片全景（镜像无缝平铺） ---------- */
   const ROOMS = [
     { name: "客厅", src: "assets/images/real/real-16.jpg" },
     { name: "厨房", src: "assets/images/real/real-04.jpg" },

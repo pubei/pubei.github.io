@@ -118,7 +118,7 @@
       v.controls = true;
       v.playsInline = true;
       v.setAttribute("playsinline", "");
-      v.setAttribute("aria-label", "衣柜安装实拍演示视频");
+      v.setAttribute("aria-label", "衣柜安装演示视频");
       var svg = stage.querySelector(".wardrobe-svg");
       if (svg) svg.remove();
       stage.appendChild(v);
@@ -127,7 +127,7 @@
       if (p) p.style.display = "none";
       if (r2) r2.style.display = "none";
       var hint = document.getElementById("wdHint");
-      if (hint) hint.textContent = "柜柜导出的安装实拍演示 · 可暂停查看细节";
+      if (hint) hint.textContent = "安装过程演示 · 可暂停查看细节";
     })
     .catch(function () {});
 })();
