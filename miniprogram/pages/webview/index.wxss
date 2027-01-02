@@ -1,4 +1,111 @@
 /* web-view 占满全屏 */
 page {
   height: 100%;
+  background: #f7f8fa;
+}
+
+/* ---------- 加载失败兜底 ---------- */
+.fb {
+  min-height: 100vh;
+  padding: 72rpx 48rpx;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  background: linear-gradient(180deg, #f7f8fa 0%, #eef1f6 100%);
+}
+
+.fb-card {
+  width: 100%;
+  max-width: 620rpx;
+  padding: 56rpx 44rpx 44rpx;
+  border-radius: 32rpx;
+  background: #ffffff;
+  box-shadow: 0 24rpx 60rpx -30rpx rgba(15, 23, 42, 0.28);
+  text-align: center;
+}
+
+.fb-badge {
+  width: 96rpx;
+  height: 96rpx;
+  margin: 0 auto 28rpx;
+  border-radius: 50%;
+  background: rgba(224, 54, 47, 0.1);
+  color: #e0362f;
+  font-size: 54rpx;
+  font-weight: 700;
+  line-height: 96rpx;
+}
+
+.fb-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #0d1117;
+  letter-spacing: -0.5rpx;
+}
+
+.fb-desc {
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  line-height: 1.7;
+  color: #6b7683;
+}
+
+.fb-list {
+  margin: 32rpx 0 40rpx;
+  padding: 28rpx 28rpx 20rpx;
+  border-radius: 20rpx;
+  background: #f6f8fb;
+  text-align: left;
+}
+
+.fb-li {
+  position: relative;
+  padding-left: 22rpx;
+  margin-bottom: 14rpx;
+  font-size: 25rpx;
+  line-height: 1.65;
+  color: #59636f;
+}
+
+.fb-li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 16rpx;
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  background: #e0362f;
+}
+
+.fb-btn {
+  width: 100%;
+  height: 92rpx;
+  line-height: 92rpx;
+  margin-bottom: 20rpx;
+  border-radius: 999rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(135deg, #e0362f, #ff6a4d);
+  box-shadow: 0 18rpx 36rpx -18rpx rgba(224, 54, 47, 0.9);
+}
+
+.fb-btn::after {
+  border: none;
+}
+
+.fb-btn-ghost {
+  color: #3b4450;
+  background: #ffffff;
+  border: 1rpx solid rgba(15, 23, 42, 0.12);
+  box-shadow: none;
+}
+
+.fb-url {
+  margin-top: 24rpx;
+  font-size: 22rpx;
+  color: #98a5b6;
+  word-break: break-all;
 }

@@ -1,1 +1,17 @@
-<web-view src="{{url}}"></web-view>
+<web-view wx:if="{{!failed}}" src="{{url}}" bindload="onWebLoad" binderror="onWebError"></web-view>
+
+<view wx:else class="fb">
+  <view class="fb-card">
+    <view class="fb-badge">!</view>
+    <view class="fb-title">页面打不开</view>
+    <view class="fb-desc">可能是网络不稳定，或站点域名还没在小程序后台完成配置。</view>
+    <view class="fb-list">
+      <view class="fb-li">检查手机网络后重新加载</view>
+      <view class="fb-li">小程序后台「开发设置 → 业务域名」需已保存成功</view>
+      <view class="fb-li">也可以复制地址到手机浏览器打开</view>
+    </view>
+    <button class="fb-btn" bindtap="retry">重新加载</button>
+    <button class="fb-btn fb-btn-ghost" bindtap="copy">复制网页地址</button>
+    <view class="fb-url">{{displayUrl}}</view>
+  </view>
+</view>
