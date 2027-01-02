@@ -849,3 +849,9 @@ html[data-theme="dark"] .ss-list li { color: var(--graphite); }
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
 }
 @media (max-width: 560px) { .wardrobe-stage { aspect-ratio: 16 / 11; } }
+
+
+/* 修复 grid 子项 min-content 溢出（图片绝对定位后卡片被挤出视口） */
+.wd-grid > *, .wd-grid { min-width: 0; }
+.wd-grid { overflow: clip; }
+.wardrobe-stage { max-width: 100%; }
