@@ -835,3 +835,17 @@ html[data-theme="dark"] .ss-list li { color: var(--graphite); }
 .g-card .g-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s var(--ease-out); }
 .g-card:hover .g-thumb img { transform: scale(1.06); }
 @media (max-width: 560px) { .g-card .g-thumb { aspect-ratio: 16 / 9; } }
+
+
+/* ---------- 29. 衣柜安装：实景照片分步 ---------- */
+.wardrobe-stage { position: relative; aspect-ratio: 4 / 3; padding: 0; display: block; border-radius: var(--r-md); overflow: hidden; background: #eef1f5; }
+.wd-part { position: absolute; inset: 0; margin: 0; opacity: 0; transform: scale(1.03); transition: opacity .62s var(--ease-out), transform .75s var(--ease-out); }
+.wd-part.on { opacity: 1; transform: none; }
+.wd-part img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.wd-part figcaption {
+  position: absolute; left: 14px; bottom: 14px; padding: 7px 14px; border-radius: var(--r-pill);
+  font-size: 12.4px; font-weight: 700; color: #fff;
+  background: rgba(16, 20, 26, .55); border: 1px solid rgba(255, 255, 255, .22);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+@media (max-width: 560px) { .wardrobe-stage { aspect-ratio: 16 / 11; } }
