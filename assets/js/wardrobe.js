@@ -55,6 +55,8 @@
     if (hint) hint.textContent = "点击「播放安装动画」逐步查看安装过程";
   }
 
+  paint(0);
+
   if (playBtn) playBtn.addEventListener("click", play);
   if (resetBtn) resetBtn.addEventListener("click", reset);
   chips.forEach((c) =>
