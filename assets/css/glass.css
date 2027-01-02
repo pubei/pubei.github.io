@@ -855,3 +855,7 @@ html[data-theme="dark"] .ss-list li { color: var(--graphite); }
 .wd-grid > *, .wd-grid { min-width: 0; }
 .wd-grid { overflow: clip; }
 .wardrobe-stage { max-width: 100%; }
+
+
+/* 保证安装分步区永不空白：第 1 张照片作为底层常显，后续步骤叠加在其上 */
+.wd-part:first-child { opacity: 1; transform: none; }
