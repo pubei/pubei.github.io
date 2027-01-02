@@ -50,8 +50,8 @@
 
   function reset() {
     stop();
-    current = -1;
-    paint(-1);
+    current = 0;
+    paint(0);
     if (hint) hint.textContent = "点击「播放安装动画」逐步查看安装过程";
   }
 
