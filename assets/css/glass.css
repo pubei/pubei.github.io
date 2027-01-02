@@ -910,3 +910,9 @@ html[data-theme="dark"] .ss-list li { color: var(--graphite); }
 .q-item:hover .q-th { opacity: .8; }
 .q-item.on .q-th { opacity: 1; transform: scale(1.05); }
 @media (max-width: 560px) { .q-item .q-th { width: 30px; height: 30px; border-radius: 8px; } }
+
+
+/* ---------- 36. 客户评价卡缩略图 ---------- */
+.rv-card .rv-thumb { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-md); overflow: hidden; margin-bottom: 12px; }
+.rv-card .rv-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s var(--ease-out); }
+.rv-card:hover .rv-thumb img { transform: scale(1.05); }

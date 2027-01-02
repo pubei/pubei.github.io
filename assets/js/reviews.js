@@ -79,9 +79,11 @@
 
     document.getElementById("shownCount").textContent = list.length;
 
-    listHost.innerHTML = list.length ? list.map(function (r) {
+    const RV_PHOTOS = ["real-16.jpg", "real-19.jpg", "real-10.jpg", "real-04.jpg", "real-18.jpg", "real-08.jpg", "real-14.jpg", "real-05.jpg"];
+    listHost.innerHTML = list.length ? list.map(function (r, idx) {
       const initial = (r.name || "客").slice(0, 1);
       return '<article class="glass lift g-card rv-card">' +
+        '<div class="rv-thumb"><img src="assets/images/real/' + RV_PHOTOS[idx % RV_PHOTOS.length] + '" alt="" loading="lazy" decoding="async"></div>' +
         '<div class="rv-head">' +
           '<span class="rv-avatar">' + initial + "</span>" +
           "<div><b>" + r.name + "</b><p class='tiny'>" + (r.area || "浦北") + " · " + (r.at || "") + "</p></div>" +
