@@ -807,3 +807,8 @@ html[data-theme="dark"] .ss-list li { color: var(--graphite); }
   .gal { grid-template-columns: 1fr 1fr; }
   .case-hero { aspect-ratio: 4 / 3; }
 }
+
+
+/* 共享标题：转场时保持字重与行高一致，避免跳变 */
+.cs-body h3, .case-detail h1 { will-change: transform; }
+::view-transition-group(*) { animation-duration: .58s; }
