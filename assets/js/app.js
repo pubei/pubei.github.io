@@ -287,3 +287,11 @@
   /* ---------- 站点小工具：读取 URL 参数 ---------- */
   window.pbParam = (k) => new URLSearchParams(location.search).get(k);
 })();
+
+
+/* ---------- PWA：注册 Service Worker ---------- */
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}

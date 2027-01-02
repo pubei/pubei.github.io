@@ -1,0 +1,15 @@
+{
+  "description": "浦北全屋定制 · 微信小程序（web-view 套壳）",
+  "appid": "touristappid",
+  "projectname": "pubei-custom",
+  "miniprogramRoot": "./",
+  "compileType": "miniprogram",
+  "setting": {
+    "urlCheck": true,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true
+  },
+  "libVersion": "latest"
+}

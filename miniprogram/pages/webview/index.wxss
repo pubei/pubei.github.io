@@ -1,0 +1,4 @@
+/* web-view 占满全屏 */
+page {
+  height: 100%;
+}
