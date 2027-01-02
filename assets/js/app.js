@@ -217,6 +217,50 @@
     });
   })();
 
+
+  /* ---------- 滚动叙事：吸顶舞台分步切换 ---------- */
+  (function story() {
+    var sec = document.getElementById("story");
+    if (!sec) return;
+    var steps = [].slice.call(sec.querySelectorAll(".story-step"));
+    var scenes = [].slice.call(sec.querySelectorAll(".scene"));
+    var bar = sec.querySelector(".stage-bar i");
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var narrow = window.innerWidth <= 860;
+    if (reduce) {
+      steps.forEach(function (s) { s.classList.add("on"); });
+      scenes.forEach(function (s, k) { if (k === 0) s.classList.add("on"); });
+      if (bar) bar.style.width = "100%";
+      return;
+    }
+    var current = -1, ticking = false;
+    function update() {
+      ticking = false;
+      if (window.innerWidth <= 860) {
+        if (current !== 0) {
+          steps.forEach(function (s, k) { s.classList.toggle("on", k === 0); });
+          scenes.forEach(function (s, k) { s.classList.toggle("on", k === 0); });
+          current = 0;
+        }
+        return;
+      }
+      var rect = sec.getBoundingClientRect();
+      var total = sec.offsetHeight - window.innerHeight;
+      var p = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
+      var idx = Math.min(steps.length - 1, Math.floor(p * steps.length));
+      if (idx !== current) {
+        current = idx;
+        steps.forEach(function (s, k) { s.classList.toggle("on", k === idx); });
+        scenes.forEach(function (s, k) { s.classList.toggle("on", k === idx); });
+      }
+      if (bar) bar.style.width = (p * 100).toFixed(1) + "%";
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    update();
+  })();
+
   /* ---------- 站点小工具：读取 URL 参数 ---------- */
   window.pbParam = (k) => new URLSearchParams(location.search).get(k);
 })();

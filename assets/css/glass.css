@@ -696,3 +696,58 @@ body { font-size: 16px; line-height: 1.86; }
 html[data-theme="dark"] .avatars span { border-color: rgba(255,255,255,.18); }
 html[data-theme="dark"] .hs-rate { color: #e2c48c; }
 html[data-theme="dark"] .mq-item b { color: var(--ink); }
+
+
+/* ---------- 24. 滚动叙事：吸顶舞台 ---------- */
+.story { position: relative; height: 340vh; }
+.story-sticky { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; overflow: hidden; }
+.story-grid { display: grid; grid-template-columns: .92fr 1.08fr; gap: clamp(28px, 5vw, 76px); align-items: center; width: 100%; }
+.story-h { margin-top: 16px; }
+.story-steps { position: relative; min-height: 320px; margin-top: 20px; }
+.story-step {
+  position: absolute; inset: 0; opacity: 0; transform: translateY(20px);
+  transition: opacity .62s var(--ease-out), transform .62s var(--ease-out);
+  pointer-events: none;
+}
+.story-step.on { opacity: 1; transform: none; pointer-events: auto; }
+.ss-num { font-family: var(--font-num); font-size: 13px; font-weight: 800; letter-spacing: .16em; color: var(--blue); }
+.ss-title { font-size: clamp(21px, 2.1vw, 27px); font-weight: 800; letter-spacing: -.02em; color: var(--ink); margin-top: 8px; line-height: 1.28; }
+.ss-desc { margin-top: 12px; font-size: 15px; line-height: 1.9; color: var(--slate); max-width: 46ch; }
+.ss-list { margin-top: 16px; display: grid; gap: 9px; }
+.ss-list li { position: relative; padding-left: 20px; font-size: 13.8px; color: var(--graphite); font-weight: 600; }
+.ss-list li::before {
+  content: ""; position: absolute; left: 0; top: 8px; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--grad-hot); box-shadow: 0 0 0 4px rgba(224,54,47,.1);
+}
+
+.stage { position: relative; aspect-ratio: 4 / 3; border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--sh-3); background: #eef1f5; }
+.scene { position: absolute; inset: 0; opacity: 0; transform: scale(1.06); transition: opacity .8s var(--ease-out), transform 1.4s var(--ease-out); }
+.scene.on { opacity: 1; transform: scale(1); }
+.scene img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.scene figcaption {
+  position: absolute; left: 16px; bottom: 16px; padding: 7px 14px; border-radius: var(--r-pill);
+  font-size: 12.6px; font-weight: 700; color: #fff;
+  background: rgba(16, 20, 26, .55); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,.22);
+}
+.stage-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.28); }
+.stage-bar i { display: block; height: 100%; width: 0; background: var(--grad-hot); transition: width .12s linear; }
+
+/* 移动端 / 减少动效：退化为静态分步卡片 */
+@media (max-width: 860px) {
+  .story { height: auto; }
+  .story-sticky { position: static; height: auto; padding-block: clamp(52px, 11vw, 84px); }
+  .story-grid { grid-template-columns: 1fr; gap: 26px; }
+  .story-steps { min-height: 0; display: grid; gap: 0; }
+  .story-step { position: static; opacity: 1; transform: none; pointer-events: auto; padding: 18px 0; border-top: 1px solid var(--line); }
+  .stage { aspect-ratio: 16 / 11; }
+  .scene { opacity: 0; transform: none; }
+  .scene:first-child { opacity: 1; }
+  .stage-bar { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story { height: auto; }
+  .story-sticky { position: static; height: auto; padding-block: 72px; }
+}
+html[data-theme="dark"] .stage { background: #14181f; }
+html[data-theme="dark"] .ss-list li { color: var(--graphite); }
