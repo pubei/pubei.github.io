@@ -874,3 +874,17 @@ html[data-theme="dark"] .ss-list li { color: var(--graphite); }
 .ds-plan .ds-thumb, .ds-mis .ds-thumb { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-md); overflow: hidden; margin-bottom: 14px; }
 .ds-plan .ds-thumb img, .ds-mis .ds-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s var(--ease-out); }
 .ds-plan:hover .ds-thumb img, .ds-mis:hover .ds-thumb img { transform: scale(1.05); }
+
+
+/* ---------- 32. 衣柜安装：逐层揭开式安装动画 ---------- */
+.wd-part { clip-path: inset(0 0 100% 0); transition: clip-path .62s cubic-bezier(.22,1,.36,1), opacity .4s var(--ease-out); }
+.wd-part.on { clip-path: inset(0 0 0 0); }
+.wd-part:first-child { clip-path: inset(0 0 0 0); }
+.wd-hud { position: absolute; right: 14px; top: 14px; z-index: 4; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.wd-count {
+  padding: 6px 12px; border-radius: var(--r-pill); font-size: 12px; font-weight: 800; color: #fff;
+  background: rgba(16, 20, 26, .55); border: 1px solid rgba(255, 255, 255, .22);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.wd-bar { display: block; width: 132px; height: 4px; border-radius: 99px; background: rgba(255, 255, 255, .35); overflow: hidden; }
+.wd-bar b { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #e0362f, #ff8a5c); transition: width .5s var(--ease-out); }

@@ -31,6 +31,10 @@
     });
     chips.forEach((c, i) => c.classList.toggle("on", i === upto));
     if (hint && upto >= 0) hint.textContent = COPY[upto];
+    const hud = stage.querySelector(".wd-count");
+    const bar = stage.querySelector(".wd-bar b");
+    if (hud) hud.textContent = "第 " + (upto + 1) + " / " + parts.length + " 步";
+    if (bar) bar.style.width = Math.round(((upto + 1) / parts.length) * 100) + "%";
   }
 
   function stop() {
@@ -52,6 +56,15 @@
     stop();
     current = 0;
     paint(0);
+
+  let autoPlayed = false;
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting && !autoPlayed) { autoPlayed = true; setTimeout(play, 400); }
+      });
+    }, { threshold: 0.45 }).observe(stage);
+  }
     if (hint) hint.textContent = "点击「播放安装动画」逐步查看安装过程";
   }
 
