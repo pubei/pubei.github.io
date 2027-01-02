@@ -781,3 +781,29 @@ html[data-theme="dark"] .ss-list li { color: var(--graphite); }
   ::view-transition-new(root) { animation: none; }
   body, html.leaving body { animation: none !important; transition: none !important; }
 }
+
+
+/* ---------- 26. 案例详情 + 共享元素转场 ---------- */
+::view-transition-group(*) { animation-duration: .55s; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+.case-hero { position: relative; margin: 0; border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--sh-3); aspect-ratio: 16 / 9; }
+.case-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.case-hero figcaption { position: absolute; left: 16px; top: 16px; }
+.crumb { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--mist); margin-bottom: 14px; }
+.crumb a { color: var(--slate); font-weight: 600; }
+.crumb a:hover { color: var(--blue-600); }
+.crumb .cur { color: var(--ink); font-weight: 700; }
+.case-detail { display: grid; grid-template-columns: 1.4fr .6fr; gap: clamp(24px, 4vw, 56px); align-items: start; }
+.case-facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.case-sub { font-size: clamp(18px, 1.8vw, 21px); font-weight: 800; letter-spacing: -.02em; color: var(--ink); margin-top: 30px; }
+.case-detail p { font-size: 15px; line-height: 1.95; color: var(--slate); margin-top: 12px; }
+.case-dl { display: grid; gap: 12px; }
+.case-dl > div { display: flex; justify-content: space-between; gap: 12px; font-size: 13.4px; padding-bottom: 10px; border-bottom: 1px dashed var(--line); }
+.case-dl dt { color: var(--mist); }
+.case-dl dd { color: var(--ink); font-weight: 700; text-align: right; }
+.gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 20px; }
+.gal img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-md); display: block; box-shadow: var(--sh-1); }
+@media (max-width: 860px) {
+  .case-detail { grid-template-columns: 1fr; }
+  .gal { grid-template-columns: 1fr 1fr; }
+  .case-hero { aspect-ratio: 4 / 3; }
+}
